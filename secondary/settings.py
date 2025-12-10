@@ -1,16 +1,12 @@
 from pathlib import Path
 
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
 SECRET_KEY = 'django-insecure-b^j7^t3qo++3&whhc94na($2#pnj+d_=t#t6a&qld5^ozx2d^8'
-
 
 DEBUG = True
 
 ALLOWED_HOSTS = []
-
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -23,11 +19,10 @@ INSTALLED_APPS = [
     # ----------------------------------------
     # 📌 التطبيقات الخاصة بالمشروع
     # ----------------------------------------
-    'core',
-    'academics',
-    'students',
+    'core.apps.CoreConfig',
+    'academics.apps.AcademicsConfig',
+    'students.apps.StudentsConfig',
 ]
-
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -39,14 +34,17 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-
 ROOT_URLCONF = 'secondary.urls'
-
 
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+
+        # -----------------------------------------------------------
+        # ✨ تعريف مجلد التمبلت الجديد
+        # -----------------------------------------------------------
+        'DIRS': [BASE_DIR / 'templates'],
+
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -58,9 +56,11 @@ TEMPLATES = [
     },
 ]
 
-
 WSGI_APPLICATION = 'secondary.wsgi.application'
 
+# -----------------------------------------------------------
+# 📁 قاعدة البيانات
+# -----------------------------------------------------------
 
 DATABASES = {
     'default': {
@@ -69,6 +69,9 @@ DATABASES = {
     }
 }
 
+# -----------------------------------------------------------
+# 🔐 التحقق من كلمات المرور
+# -----------------------------------------------------------
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -85,16 +88,39 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
 # -----------------------------------------------------------
 # 🌍 اللغة والوقت
 # -----------------------------------------------------------
 
-LANGUAGE_CODE = 'ar'          # اللغة العربية
-TIME_ZONE = 'Asia/Riyadh'     # التوقيت: الرياض
+LANGUAGE_CODE = 'ar'
+TIME_ZONE = 'Asia/Riyadh'
 
 USE_I18N = True
 USE_TZ = True
 
+# -----------------------------------------------------------
+# 📁 STATIC FILES
+# -----------------------------------------------------------
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+
+# مجلد static داخل المشروع
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
+
+# للبيئات الإنتاجية عند التجميع
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# -----------------------------------------------------------
+# 📁 MEDIA FILES
+# -----------------------------------------------------------
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+# -----------------------------------------------------------
+# 📌 DEFAULT PRIMARY KEY
+# -----------------------------------------------------------
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

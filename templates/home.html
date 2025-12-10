@@ -1,0 +1,80 @@
+{% include 'header.html' %}
+
+<style>
+    /* ================= HOME STYLE ================= */
+    .hero {
+        background: linear-gradient(rgba(0, 90, 60, 0.7), rgba(0, 90, 60, 0.7)),
+                    url('/static/images/school-bg.jpg') center/cover;
+        height: 420px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+        font-weight: 800;
+    }
+
+    .hero p {
+        font-size: 20px;
+        margin-top: 15px;
+    }
+
+    .sections {
+        margin: 50px auto;
+        width: 90%;
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 25px;
+    }
+
+    .card {
+        width: 280px;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        text-align: center;
+        border-top: 5px solid #0b6e4f;
+    }
+
+    .card h3 {
+        font-weight: 700;
+        color: #0b6e4f;
+    }
+
+    .card p {
+        color: #444;
+    }
+</style>
+
+<div class="hero">
+    <div>
+        <h1>مرحباً بكم في مدرسة النخبة الثانوية</h1>
+        <p>بيئة تعليمية متميزة لبناء قادة المستقبل</p>
+    </div>
+</div>
+
+<div class="sections">
+    <div class="card">
+        <h3>القسم العلمي</h3>
+        <p>أفضل البرامج التعليمية الحديثة لطلاب المسار العلمي.</p>
+    </div>
+
+    <div class="card">
+        <h3>القسم الأدبي</h3>
+        <p>تنمية مهارات اللغة والأدب والفكر الإنساني.</p>
+    </div>
+
+    <div class="card">
+        <h3>الأنشطة المدرسية</h3>
+        <p>فعاليات رياضية وثقافية لتنمية شخصية الطلاب.</p>
+    </div>
+</div>
+
+{% include 'footer.html' %}
